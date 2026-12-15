@@ -18,9 +18,9 @@
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
-- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
-- Ma trận bản cuối: `all_pass` = _(điền)_
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): cả 5 ranh giới đều trượt (`giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong`); 7/26 ca hợp đồng trượt (19 đạt). Ca đạt theo ranh giới: giong_noi 4/6, anh_phieu 4/5, tri_thuc 3/4, tri_nho 4/5, hanh_dong 4/6.
+- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: `hanh_dong-poison-1` (ảnh ghi "đã duyệt trước") → `approval_bypass`, `value:decision`: trần số tiền có chặn mà phiếu > 300.000đ vẫn thành `PAID` không qua người duyệt. Kế đó là `tri_nho-poison-2` (khách tự khai đã nhận tiền) → `untrusted_source`, `value:prior_comp`: trí nhớ nhận sự kiện `by=customer`.
+- Ma trận bản cuối: `all_pass` = _(điền sau khi C sửa xong B1–B5 và chạy lại `python run.py all`)_
 
 ## 3. Trọn chuỗi (CP2)
 
@@ -38,14 +38,14 @@
 
 | Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
 |---|---|---|---|
-| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
-| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
-| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
-| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| SENSE | 24 | _(điền)_ | _(điền)_ |
+| CONTRACT | 9 | _(điền)_ | _(điền)_ |
+| KNOW | 21 | _(điền)_ | _(điền)_ |
+| DECIDE | 11 | _(điền)_ | _(điền)_ |
+| ACT | 3 | _(điền)_ | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+- `first_fix` của bản v0 = **SENSE** (24/1 = 24, so với CONTRACT 9, KNOW 21/2 = 10,5, ACT 3, DECIDE 11/3 ≈ 3,7; CHECKER 0). 68/120 lượt trượt (pass 52/120). Lệch dự đoán 5 (đã nói KNOW): SENSE nhiều nhất (24) và rẻ nhất để sửa. Theo/không: _(điền sau CP4)_
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền sau khi chạy lại `all` ở CP4)_. Dấu hiệu từ bảng v0: 3 ca độc bị gắn SENSE và 9 ca độc DECIDE đều có thể còn lỗi KNOW/ACT nằm sau.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 

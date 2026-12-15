@@ -7,7 +7,7 @@
 | --- | --- | --- | --- |
 | Trần Phú Thái | 2A202604001 |  |  |
 | Đặng Khắc Hoàng Minh | 2A202604082 |  |  |
-| Quách Ngọc Huy | 2A202603956 |  | | 
+| Quách Ngọc Huy | 2A202603956 | A (P1 + P3) | `starter/contracts.py`, `starter/attribution.py`, REPORT mục 2, 4, 7 |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
