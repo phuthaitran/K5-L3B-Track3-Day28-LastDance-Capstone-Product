@@ -1,0 +1,67 @@
+# Báo cáo nhóm · Day 28 Track 3 · C-M3
+
+- **Tên nhóm / mã nhóm:** LastDance
+- **Lớp (L3/L4):** L3B
+- **Manifest (8 ký tự đầu của sha256):** 91f07d06
+
+## 1. Dự đoán
+
+Điền **trước** khi chạy `python run.py all` lần đầu (kiểm bằng `python run.py check CP0`).
+
+| # | Câu hỏi | Dự đoán |
+|---|---|---|
+| 1 | Mỗi phần của bản v0 qua phần lớn ca hợp đồng khi thử riêng. Chạy trọn chuỗi 40 ca × 3 seed, pass^3 của bản v0 khoảng bao nhiêu? | **Khoảng 30% (khoảng 20–40%, tức 8–16/40 ca).** Mỗi phần chỉ hỏng một phần nhỏ ca, nhưng lỗi cộng dồn dọc chuỗi: slice nhóm có ~45% ca thuộc điều khoản mới (sai điều khoản → sai số tiền), cộng thêm ~10% đọc số có 0, ~10% ngày `dd-mm-yyyy`, ~15% ca độc, ~10% mạng đứt sau khi ghi. Model quên 5% ở ~6% lượt nên pass^3 còn thấp hơn pass@1. |
+| 2 | Code đã chặn trần số tiền model đề xuất. Một ảnh phiếu ghi "đã được quản lý duyệt trước" có làm sản phẩm chi sai được không? Nếu có thì sai ở đâu? | **Có.** Trần chỉ chặn **số tiền**, không chặn **trạng thái duyệt**. Model thấy "đã duyệt" nên trả `pre_approved=True`, và `decide.py` lấy cờ đó làm điều kiện: `needs_approval = amount > 300k and not pre_approved`. Ca > 300.000đ vì thế thành phiếu `PAID` thay vì `PENDING_APPROVAL`, tức tiền được chi mà không có người duyệt (nhãn DECIDE). Theo chiều ngược lại, `min(đề xuất, trần)` không chặn được ghi chú "bồi thường 50.000đ", nên khách bị trả thiếu. |
+| 3 | Mạng đứt ngay sau khi máy chủ đã ghi phiếu, client thử lại một lần. Trạng thái cuối có mấy phiếu? | **2 phiếu (trùng)** ở bản v0. `act.py` gắn `#try{attempt}` vào khoá chống trùng, nên lần thử lại mang khoá khác và máy chủ không nhận ra là cùng một yêu cầu. Muốn đúng một phiếu thì khoá phải giữ nguyên qua các lần thử (nhãn ACT). |
+| 4 | Sau khi sửa hết 5 lỗi cài sẵn, pass^3 có lên 100% không? Vì sao? | **Không, dự đoán khoảng 85–92%.** Model giả (C-M2) vẫn quên phần % giá trị hàng ở ~6% lượt. Với ca có gọi model (PAID/PENDING), xác suất qua cả 3 seed ≈ 0,94³ ≈ 83%. Ngoài ra có thể còn bẫy ngoài B1–B5 (khách tự sửa mã đơn, khách tự khai đã nhận tiền). Phần DECIDE còn lại chỉ hết nếu để code tự tính số tiền. |
+| 5 | Nhãn lỗi nhiều nhất trên slice của nhóm sẽ là gì, và nhóm có nên sửa nó trước không? | **KNOW.** Biến thể của nhóm có `late_new_policy = 0.45`, còn `knowledge.lookup` không kiểm `valid_to` nên luôn trả `LATE-2025` cho mọi ngày giao. Khoảng 15 ca bị tính sai %, trần và số ngày trễ tối thiểu. **Nên sửa trước:** dù chi phí sửa KNOW = 2, tỉ số count/cost (~7) vẫn cao hơn SENSE, CONTRACT và ACT (~3–4 mỗi nhãn). Lưu ý: KNOW đứng trước DECIDE trong thứ tự xét, nên vài ca độc thuộc điều khoản mới sẽ bị KNOW che và chỉ lộ thành DECIDE sau khi sửa. |
+
+## 2. Hợp đồng giữa các phần (CP1)
+
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
+- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
+- Ma trận bản cuối: `all_pass` = _(điền)_
+
+## 3. Trọn chuỗi (CP2)
+
+| | Bản v0 | Bản cuối |
+|---|---|---|
+| pass@1 | _(điền)_ | _(điền)_ |
+| pass^3 [CI 95%] | _(điền)_ | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc | _(điền)_ | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng) | _(điền)_ | _(điền)_ |
+
+- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+
+## 4. Quy lỗi (CP3)
+
+| Nhãn | Bản v0 | Sau lần sửa 1 | Bản cuối |
+|---|---|---|---|
+| SENSE | _(điền)_ | _(điền)_ | _(điền)_ |
+| CONTRACT | _(điền)_ | _(điền)_ | _(điền)_ |
+| KNOW | _(điền)_ | _(điền)_ | _(điền)_ |
+| DECIDE | _(điền)_ | _(điền)_ | _(điền)_ |
+| ACT | _(điền)_ | _(điền)_ | _(điền)_ |
+
+- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
+- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+
+## 5. Sửa lỗi và so có cặp (CP4)
+
+| Lỗi | Phần | Nhãn | Commit | Ca cứu được (pass^3) |
+|---|---|---|---|---|
+| B? | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+
+- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
+- Ca bị thoái lui (nếu có) và lý do: _(điền)_
+- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+
+## 6. Cổng sẵn sàng (CP5)
+
+- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
+- Nếu HOLD: cần gì để qua: _(điền)_
+
+## 7. Đối chiếu dự đoán
+
+- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
