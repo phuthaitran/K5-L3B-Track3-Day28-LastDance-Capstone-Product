@@ -32,4 +32,4 @@ python run.py slice --mshv <MSHV>        # lát cắt cá nhân
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-Bản phát lại dựng từ output thật của repo (không phải ghi màn hình): `submission/demo_replay.mp4` (file cục bộ, 45 giây, đủ 4 nhịp). Link video quay màn hình thật: _(điền link video sau khi nhóm quay xong nhịp 2 và 3)_
+Ghi màn hình thật (cửa sổ console chạy đúng các lệnh demo, chụp bằng Pillow ImageGrab, 1102×636, 6 khung/giây, 59,7 giây, đủ 4 nhịp): `submission/demo_screen_recording.mp4` (file cục bộ trong repo; tái tạo bằng `submission/record_demo.py`). Bản phụ dựng từ output, không phải ghi màn hình: `submission/demo_replay.mp4`. Link online: _(điền link video sau khi upload `demo_screen_recording.mp4` lên Drive/YouTube không công khai)_
