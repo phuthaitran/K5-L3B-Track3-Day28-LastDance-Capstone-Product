@@ -39,7 +39,6 @@ def compare_runs(before: dict, after: dict, sha_before: str, sha_after: str, fro
         "paired": paired,
         "mcnemar_p": mcnemar_exact_p(paired["fixed"], paired["broken"]),
         "delta_pass_hat_k": round(after["pass_hat_k"] - before["pass_hat_k"], 4),
-        "delta_pass_at_1": round(after["pass_at_1"] - before["pass_at_1"], 4),
-        "fixed_cases": sorted(c for c in cb.keys() & ca.keys() if ca[c] and not cb[c]),
+        "delta_cost_per_solved_vnd": round(after["cost_per_solved_vnd"] - before["cost_per_solved_vnd"], 4),
         "regressed_cases": sorted(c for c in cb.keys() & ca.keys() if cb[c] and not ca[c]),
     }
