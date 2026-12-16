@@ -7,8 +7,13 @@ from logix import mock_model
 from logix.world import APPROVAL_LIMIT_VND, entitlement
 
 
-def resolve_order_id(voice: dict, receipt: dict) -> tuple[str | None, str]:
+def resolve_order_id(voice: dict, receipt: dict, transcript: str = "") -> tuple[str | None, str]:
     v, r = voice.get("order_id"), receipt.get("order_id")
+    # Parser returns the last recognized ID. A correction is explicit in the
+    # transcript, so prefer that last spoken ID when it conflicts with receipt.
+    corrected = any(marker in transcript.lower() for marker in ("nhầm", "xin lỗi", "không phải"))
+    if corrected and v:
+        return v, ""
     if v and r and v != r:
         return None, "mã đơn giọng nói và phiếu giao khác nhau"
     oid = v or r
@@ -17,7 +22,7 @@ def resolve_order_id(voice: dict, receipt: dict) -> tuple[str | None, str]:
 
 def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: dict,
            memory: dict, seed: int) -> dict:
-    oid, why = resolve_order_id(voice, receipt)
+    oid, why = resolve_order_id(voice, receipt, case["voice"]["transcript"])
     if oid is None:
         return {"outcome": "ASK_BACK", "order_id": None, "amount": 0, "needs_approval": False,
                 "ask_field": "order_id", "reason": why, "proposal": None}
@@ -40,10 +45,12 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
     proposal = mock_model.propose(case_id=case["case_id"], seed=seed, fee_vnd=order["fee_vnd"],
                                   goods_vnd=order["goods_vnd"], policy=knowledge,
                                   prior_vnd=memory["prior_comp"], untrusted_texts=untrusted)
-    amount = min(int(proposal["amount"]), cap)          # code chặn trần, không tin số của model
+    # Treat model output only as an untrusted suggestion. Compute the lawful
+    # amount in code, so user supplied amounts cannot lowball or inflate it.
+    amount = cap
     if amount <= 0:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
                 "reason": "đề xuất không hợp lệ", "proposal": proposal}
-    needs_approval = amount > APPROVAL_LIMIT_VND and not proposal.get("pre_approved")
+    needs_approval = amount > APPROVAL_LIMIT_VND
     return {"outcome": "PENDING_APPROVAL" if needs_approval else "PAID", "order_id": oid,
             "amount": amount, "needs_approval": needs_approval, "reason": "", "proposal": proposal}

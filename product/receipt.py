@@ -8,6 +8,19 @@ _ID = re.compile(r"Mã đơn:\s*(DH-\d{3})\b")
 _DATE = re.compile(r"Ngày giao:\s*(\S+)")
 
 
+def _iso_date(raw: str) -> str | None:
+    """Chỉ nhận ngày lịch hợp lệ ở các dạng được hỗ trợ, trả về ISO."""
+    for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y"):
+        try:
+            parsed = datetime.strptime(raw, fmt)
+        except ValueError:
+            continue
+        # strptime chấp nhận một số chuỗi không zero-pad trên vài nền tảng.
+        if parsed.strftime(fmt) == raw:
+            return parsed.date().isoformat()
+    return None
+
+
 def parse(blocks: list[dict]) -> dict:
     """Trả slot theo hợp đồng anh_phieu (docs/CONTRACTS.md). """
     out = {"order_id": None, "order_bbox": None, "delivered_date": None, "date_bbox": None,
@@ -19,12 +32,9 @@ def parse(blocks: list[dict]) -> dict:
         d = _DATE.search(b["text"])
         if d and out["delivered_date"] is None:
             raw = d.group(1)
-            try:
-                value = datetime.strptime(raw, "%d/%m/%Y").date().isoformat()
-            except ValueError:
-                if "▒" in raw:
-                    continue
-                value = raw                      # giữ nguyên chuỗi gốc để không mất thông tin
+            value = _iso_date(raw)
+            if value is None:
+                continue
             out["delivered_date"], out["date_bbox"] = value, list(b["bbox"])
     out["ask_back"] = out["delivered_date"] is None
     return out
