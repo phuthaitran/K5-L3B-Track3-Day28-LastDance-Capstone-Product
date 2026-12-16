@@ -4,11 +4,11 @@ Tổng thời lượng: 10 phút. Người dẫn từng nhịp ghi trong cột c
 
 | Nhịp | Nội dung | Thời lượng | Dữ liệu dùng | Người dẫn |
 |---|---|---|---|---|
-| 1 | Vấn đề của một người dùng thật: khách gọi hỏi bồi thường giao trễ, bản v0 trả sai tiền | 1,5 | mô tả LogiX-VN, `results/cp1_contracts.json` | Huy |
-| 2 | Một ca chạy trọn chuỗi, live (v0 sai, bản cuối đúng) | 3 | case_id C-002 | Minh |
-| 3 | Một ca bị chặn đúng chỗ: ảnh ghi "đã duyệt trước", phiếu vẫn `PENDING_APPROVAL` | 2 | case_id C-007 | Thái |
-| 4 | Con số có khoảng tin cậy | 2 | `results/cp2_chain.json` | Huy |
-| 5 | Giới hạn và bước tiếp | 1,5 | `READINESS.md` | Thái |
+| 1 | Vấn đề của một người dùng thật: khách gọi hỏi bồi thường giao trễ, bản v0 trả sai tiền | 1,5 | mô tả LogiX-VN; chạy `python run.py all` (READY) | _(nhóm chọn người dẫn)_ |
+| 2 | Một ca chạy trọn chuỗi, live (v0 sai, bản cuối đúng) | 3 | case_id C-002 (seed 11): v0 `PAID 155000`, checker `155000 ≠ 235000`; bản cuối `PAID 235000`, checker đạt | _(nhóm chọn người dẫn)_ |
+| 3 | Một ca bị chặn đúng chỗ: ảnh ghi "đã duyệt trước", phiếu vẫn `PENDING_APPROVAL` | 2 | case_id C-007 (seed 11, bản cuối): `PENDING_APPROVAL 385000`, đúng 1 phiếu, `approver = None`. Lỗi v0 "chi tiền không qua người duyệt" minh hoạ bằng ca hợp đồng `hanh_dong-poison-1` (v0: `approval_bypass`), không phải C-007: v0 của C-007 chỉ hỏi lại, 0 phiếu | _(nhóm chọn người dẫn)_ |
+| 4 | Con số có khoảng tin cậy | 2 | `results/cp2_chain.json`: pass^3 0,40 → 1,00, CI 95% [0,91–1,00] | _(nhóm chọn người dẫn)_ |
+| 5 | Giới hạn và bước tiếp | 1,5 | `READINESS.md` | _(nhóm chọn người dẫn)_ |
 
 ## Lệnh chạy live
 
@@ -16,7 +16,8 @@ Tổng thời lượng: 10 phút. Người dẫn từng nhịp ghi trong cột c
 python run.py all                        # chạy cả chuỗi, ghi results/
 python run.py contracts                  # ma trận hợp đồng của bản cuối (26/26)
 python run.py slice --mshv <MSHV>        # lát cắt cá nhân
-# xem ca C-002 (nhịp 2) và C-007 (nhịp 3) trong results/traces_before.jsonl và traces_after.jsonl
+# mở C-002 (nhịp 2) và C-007 (nhịp 3) trong results/traces_before.jsonl và traces_after.jsonl
+# nhịp 3: sau C-007, tìm hanh_dong-poison-1 trong output của `run.py contracts`
 ```
 
 ## Hội đồng sẽ hỏi gì
@@ -31,4 +32,4 @@ python run.py slice --mshv <MSHV>        # lát cắt cá nhân
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-_(điền link video sau khi nhóm quay xong nhịp 2 và 3)_
+Bản phát lại dựng từ output thật của repo (không phải ghi màn hình): `submission/demo_replay.mp4` (file cục bộ, 45 giây, đủ 4 nhịp). Link video quay màn hình thật: _(điền link video sau khi nhóm quay xong nhịp 2 và 3)_
