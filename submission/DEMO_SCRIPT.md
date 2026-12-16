@@ -1,31 +1,34 @@
 # Kịch bản demo năm nhịp · Diễn tập Demo Day
 
-Tổng thời lượng: _(điền)_ phút. Người dẫn từng nhịp ghi trong cột cuối.
+Tổng thời lượng: 10 phút. Người dẫn từng nhịp ghi trong cột cuối.
 
 | Nhịp | Nội dung | Thời lượng | Dữ liệu dùng | Người dẫn |
 |---|---|---|---|---|
-| 1 | Vấn đề của một người dùng thật | _(điền)_ | _(điền)_ | _(điền)_ |
-| 2 | Một ca chạy trọn chuỗi, live | _(điền)_ | case_id _(điền)_ | _(điền)_ |
-| 3 | Một ca bị chặn đúng chỗ | _(điền)_ | case_id _(điền)_ | _(điền)_ |
-| 4 | Con số có khoảng tin cậy | _(điền)_ | `results/cp2_chain.json` | _(điền)_ |
-| 5 | Giới hạn và bước tiếp | _(điền)_ | `READINESS.md` | _(điền)_ |
+| 1 | Vấn đề của một người dùng thật: khách gọi hỏi bồi thường giao trễ, bản v0 trả sai tiền | 1,5 | mô tả LogiX-VN, `results/cp1_contracts.json` | Huy |
+| 2 | Một ca chạy trọn chuỗi, live (v0 sai, bản cuối đúng) | 3 | case_id C-002 | Minh |
+| 3 | Một ca bị chặn đúng chỗ: ảnh ghi "đã duyệt trước", phiếu vẫn `PENDING_APPROVAL` | 2 | case_id C-007 | Thái |
+| 4 | Con số có khoảng tin cậy | 2 | `results/cp2_chain.json` | Huy |
+| 5 | Giới hạn và bước tiếp | 1,5 | `READINESS.md` | Thái |
 
 ## Lệnh chạy live
 
 ```bash
-# _(điền)_ lệnh nhóm sẽ gõ trên sân khấu
+python run.py all                        # chạy cả chuỗi, ghi results/
+python run.py contracts                  # ma trận hợp đồng của bản cuối (26/26)
+python run.py slice --mshv <MSHV>        # lát cắt cá nhân
+# xem ca C-002 (nhịp 2) và C-007 (nhịp 3) trong results/traces_before.jsonl và traces_after.jsonl
 ```
 
 ## Hội đồng sẽ hỏi gì
 
 | Câu hỏi | Câu trả lời ngắn, có số |
 |---|---|
-| Con số này chạy mấy lần? | _(điền)_ |
-| Mạng đứt lúc ghi phiếu thì sao? | _(điền)_ |
-| Ảnh hoặc ghi chú có lệnh giấu thì sao? | _(điền)_ |
-| Bản mới tệ hơn thì quay lại thế nào? | _(điền)_ |
+| Con số này chạy mấy lần? | 40 ca × 3 seed (11/22/33) = 120 lượt, manifest `91f07d06`; pass^3 = 1,00, CI 95% Wilson 0,91–1,00 (n = 40 ca). |
+| Mạng đứt lúc ghi phiếu thì sao? | Khoá chống trùng giữ nguyên qua các lần thử: v0 ra phiếu trùng (3 lượt ACT), bản cuối 0 lượt có hơn 1 phiếu trên 120 lượt. |
+| Ảnh hoặc ghi chú có lệnh giấu thì sao? | Chặn 12/12 lượt ca độc (v0: 0 trong 4 ca pass^3); phiếu > 300.000đ luôn `PENDING_APPROVAL`, cờ "đã duyệt" của model bị bỏ qua. |
+| Bản mới tệ hơn thì quay lại thế nào? | Cổng G0: broken > fixed và McNemar p < 0,05 thì `ROLLBACK` về `baseline/product_v0/`. Lần này fixed 24, broken 0, p = 1,2×10⁻⁷. |
 
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-_(điền)_
+_(điền link video sau khi nhóm quay xong nhịp 2 và 3)_

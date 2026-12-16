@@ -5,9 +5,9 @@
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| Trần Phú Thái | 2A202604001 |  |  |
-| Đặng Khắc Hoàng Minh | 2A202604082 |  |  |
-| Quách Ngọc Huy | 2A202603956 | A (P1 + P3) | `starter/contracts.py`, `starter/attribution.py`, REPORT mục 2, 4, 7 |
+| Trần Phú Thái | 2202604001 | P2 + P5 | `starter/full_chain.py`, `starter/compare.py`, `starter/readiness.py`, `READINESS.md`, giữ giờ và tag |
+| Đặng Khắc Hoàng Minh | 2202604082 | P4 | `product/*.py` (B1–B5) |
+| Quách Ngọc Huy | 2202603956 | P1 + P3 | `starter/contracts.py`, `starter/attribution.py`, REPORT mục 2, 4, 7 |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
